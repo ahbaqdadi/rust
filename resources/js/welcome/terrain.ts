@@ -24,10 +24,12 @@ export async function renderTerrain(canvas: HTMLCanvasElement): Promise<() => vo
 
         await terrain.compile(output);
 
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
         const time = clock(gpu);
 
         frameLoop(gpu, (frame) => {
+            const reducedMotion = motionPreference.matches;
+
             terrain.set({
                 params: {
                     resolution: output.size,
