@@ -24,6 +24,14 @@ export default defineConfig(({ isSsrBuild }) => ({
         inertia(),
         react(),
         tailwindcss(),
+        isSsrBuild && {
+            name: 'inertia-ssr-node-env',
+            configResolved(config) {
+                const ssr = config.environments.ssr;
+                ssr.define ??= {};
+                ssr.define['process.env.NODE_ENV'] ??= JSON.stringify(process.env.NODE_ENV || config.mode);
+            },
+        },
     ]),
     ssr: isSsrBuild ? { noExternal: true } : undefined,
     server: {
